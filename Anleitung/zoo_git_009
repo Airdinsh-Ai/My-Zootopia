@@ -1,0 +1,19 @@
+Bonus - Verbesserte HTML & CSS
+Bonus-Schritt
+Dies ist ein Bonus-Schritt, den du überspringen kannst, wenn du möchtest.
+Beschreibung
+Die Verwendung von <br/> zur Trennung von Zeilenumbrüchen in HTML wird als schlechte Praxis angesehen, besonders in diesem Fall.
+Ein besserer Ansatz wäre es, jedes Feld in einem eigenen div oder li zu platzieren, das es beschreibt. Dadurch kannst du das Aussehen der Felder auch leichter mit CSS steuern.
+Verwandle deinen aktuellen Code, sodass jedes Feld in einem separaten Listenelement ausgegeben wird:
+
+<li class="cards__item">
+  <div class="card__title">English Foxhound</div>
+  <div class="card__text">
+    <ul>
+      <li><strong>Diet:</strong> Carnivore</li>
+      <li><strong>Location:</strong> North-America and Canada</li>
+      <li><strong>Type:</strong> mammal</li>
+    </ul>
+  </div>
+</li>
+Füge CSS-Klassen zum inneren <ul> und <li> hinzu, um die Formatierung auf eine Weise zu steuern, die dir gefällt.

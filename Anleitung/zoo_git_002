@@ -1,0 +1,25 @@
+Git Vorbereitung
+Das Wichtigste zuerst
+In diesem Schritt werden wir die Codio-Dateien nach PyCharm übertragen, das Projekt als Git-Repository initialisieren, es mit einem Remote-Repository auf GitHub verbinden, unseren ersten Commit machen und den ersten Push durchführen.
+Codeübertragung
+Auf der linken Seite im Dateibaum siehst du die drei Dateien, die wir für dieses Projekt brauchen:
+animals_data.json
+animals_template.html
+animals_web_generator.py (leer)
+Kopiere die Dateien in einen Projektordner in PyCharm.
+Git-Initialisierung
+Verwende git init, um deinen PyCharm-Projektordner in ein lokales Git-Repository zu verwandeln. Mit git status kannst du prüfen, ob das erfolgreich war. Nutze git add . und git commit -m "First commit", um deinen ersten Commit zu machen.
+Achte darauf, dass du im richtigen Ordner bist
+Bevor du ein Git-Repository initialisierst, vergewissere dich, dass dein Terminal im Projektordner ist - dem Ordner, der nur unsere drei genannten Dateien enthält. Mit dem Befehl ls kannst du das überprüfen.
+Von Git zu GitHub
+Erstelle ein GitHub-Repository mit dem Namen „My-Zootopia“. Mach es öffentlich – das ist sehr wichtig und stellt sicher, dass wir das Repository am Ende zurück nach Codio klonen können. Füge keine README.md hinzu, da wir keinen zusätzlichen Commit wollen.
+Folge den Anweisungen auf GitHub unter „…or push an existing repository from the command line“.
+Die Befehle, die du im Terminal ausführen solltest, sehen ungefähr so aus:
+
+git remote add origin git@github.com:yourname/My-Zootopia.git
+git branch -M main
+git push -u origin main
+Hinweis: Das funktioniert nur, wenn du Git korrekt mit GitHub verbunden und authentifiziert hast.
+Glückwunsch!
+Wenn alles geklappt hat, hast du deinen Code ins Remote-Repository gepusht. Nach dem Aktualisieren deines GitHub-Repositories sollte es etwa so aussehen:
+meme

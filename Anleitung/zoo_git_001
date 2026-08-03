@@ -1,0 +1,11 @@
+Einführung zu Github
+Anweisungen zur Bewertung
+Entwicklungsumgebung: Du sollst für diese Bewertung in PyCharm arbeiten, nicht in Codio.
+Versionskontrolle: Dein Projekt soll ein Git-Repository sein. Du sollst bei jedem Schritt Commits machen und diese nach GitHub pushen. Keine Sorge, wir erinnern dich daran, falls du es vergisst.
+Endergebnis: Am Ende werden wir unseren Code nicht wie üblich zurück nach Codio kopieren. Stattdessen bringen wir unser Projekt mit git clone zurück nach Codio. So stellen wir sicher, dass auch der Commit-Verlauf mit übernommen wird.
+Warum verwenden wir Git und GitHub?
+Versionskontrolle: Git und GitHub sind Industriestandard-Tools zur Versionskontrolle. Durch ihre Nutzung in dieser Bewertung übst du, Codeänderungen zu verwalten und in ein entferntes Repository zu pushen.
+Portfolioaufbau: Dein GitHub-Profil ist eine Präsentation deiner Fähigkeiten und Projekte für potenzielle Arbeitgeber. Wenn du diese Bewertung abschließt und deinen Code auf GitHub hochlädst, bereichert das dein Portfolio und zeigt deine Programmierfähigkeiten.
+Vorbereitung auf Deployment: Deinen Code auf GitHub zu pushen bringt dich einen Schritt näher an das Deployment. Den Prozess zu verstehen, wie man Code in ein Remote-Repository pusht, ist essenziell für das Veröffentlichen von Webanwendungen in realen Szenarien.
+Warum Commits bei jedem Schritt?
+Wenn du nach jedem Schritt deinen Code committest, behältst du eine klare Historie aller Änderungen während der Bewertung. Diese Vorgehensweise erleichtert die Nachverfolgung deines Fortschritts und bietet eine Sicherheitsmaßnahme, um Änderungen bei Bedarf rückgängig zu machen. Du kannst natürlich auch noch öfter committen, wenn du möchtest! Hier geht’s zum Git / Github Cheat Sheet.

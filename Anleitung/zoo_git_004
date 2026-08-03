@@ -1,0 +1,94 @@
+Schritt 2 - HTML schreiben
+In diesem Schritt werden wir die Ausgabe aus dem vorherigen Schritt in unsere HTML-Seite schreiben. Sieht noch nicht schön aus, aber keine Sorge – es wird einfach nur in die HTML-Seite eingebettet.
+HTML-Vorlage
+In der Datei animals_template.html findest du eine Vorlage einer HTML-Seite. Wir werden die Tierinformationen mithilfe von Python in diese Seite einfügen.
+HTML in Codio anzeigen
+Klicke mit der rechten Maustaste auf die Datei und wähle „Preview Static“:
+Preview Static
+Es sollte sich ein neuer Tab im Browser öffnen mit der HTML-Seite.
+HTML in PyCharm anzeigen
+Klicke mit der rechten Maustaste auf die HTML-Datei und wähle im Menü: Open In->Browser->Chrome.
+alt text
+Auch hier öffnet sich ein neuer Tab im Browser.
+Inhalt der Vorlage
+Aktuell enthält die Vorlage nur das Grundgerüst von HTML und etwas CSS. Am Ende der Datei findest du den String __REPLACE_ANIMALS_INFO__:
+
+<body>
+    <h1>My Animal Repository</h1>
+    <ul class="cards">
+        __REPLACE_ANIMALS_INFO__
+    </ul>
+</body>
+In diesem Schritt ersetzen wir den Platzhalter mit den Informationen, die wir im vorherigen Schritt extrahiert haben. Die finale Ausgabe sollte etwa so aussehen:
+
+    <body>
+        <h1>My Animal Repository</h1>
+        <ul class="cards">
+Name: American Foxhound
+Diet: Omnivore
+Location: North-America
+Type: Hound
+
+Name: Arctic Fox
+Diet: Carnivore
+Location: Eurasia
+Type: Mammal
+...
+    </ul>
+</body>
+Wie geht das?
+Ändere dein Python-Skript folgendermaßen:
+Lies den Inhalt von animals_template.html.
+Erzeuge einen String mit den Tierdaten.
+Ersetze __REPLACE_ANIMALS_INFO__ durch den erzeugten String.
+Schreibe den neuen HTML-Inhalt in eine neue Datei namens animals.html.
+Überfordert? Keine Sorge, es geht nun mit einer Schritt-für-Schritt-Anleitung weiter.
+1. Inhalt der Vorlage lesen
+Da eine HTML-Datei nur eine Textdatei ist, kannst du sie mit open und read lesen.
+2. Einen String mit den Tierdaten erzeugen
+Vorher hast du die Daten direkt ausgegeben, z. B.:
+
+for animal_data in data:
+    print(f"Name: {animal_data['name']}")
+    print(f"Diet: {animal_data['characteristics']['diet']}")
+    ...
+Jetzt willst du einen String erzeugen:
+
+output = ''  # define an empty string
+for animal_data in data:
+    # append information to each string
+    output += f"Name: {animal_data['name']}\n"
+    output += f"Diet: {animal_data['characteristics']['diet']}\n"
+    ...
+print(output)
+Beachte, dass wir \n (Zeilenumbruch) am Ende jeder Zeile hinzufügen mussten. Die print-Anweisung fügt automatisch \n hinzu, aber da wir print hier nicht verwenden, müssen wir den Zeilenumbruch manuell ergänzen.
+3. Ersetze __REPLACE_ANIMALS_INFO__ durch den erzeugten String
+Nun hast du den HTML-Vorlagen-String aus Schritt (1) und den Tierdaten-String aus Schritt (2). Jetzt kannst du den Platzhalter __REPLACE_ANIMALS_INFO__ durch die Tierdaten ersetzen.
+Verwende dafür die replace-Methode. Lies dazu diesen Link.
+4. Schreibe den neuen HTML-Inhalt in eine Datei
+Du hast jetzt einen String, der den vollständigen HTML-Inhalt enthält. Wenn du ihn auf dem Bildschirm ausgibst, sollte er in etwa so aussehen:
+
+    <body>
+        <h1>My Animal Repository</h1>
+        <ul class="cards">
+Name: American Foxhound
+Diet: Omnivore
+Location: North-America
+Type: Hound
+
+Name: Arctic Fox
+Diet: Carnivore
+Location: Eurasia
+Type: Mammal
+...
+    </ul>
+</body>
+Jetzt kannst du diesen String einfach in eine Datei namens animals.html schreiben. Öffne die Datei im Browser und überprüfe, ob die Informationen korrekt angezeigt werden.
+Zusammenfassung des Schritts
+Du hast dein erstes HTML-Template geschrieben – Glückwunsch!
+Wenn du die Datei im Browser öffnest, sollte sie ungefähr so aussehen:
+alt text
+Bist du mit dem Ergebnis zufrieden? Hoffentlich nicht.
+Lass dich nicht entmutigen – im nächsten Schritt werden wir das verbessern.
+Commit-Erinnerung
+Committe deine Änderungen mit einer Nachricht wie „Tierdaten in HTML einfügen“ und pushe sie ins Remote-Repository.

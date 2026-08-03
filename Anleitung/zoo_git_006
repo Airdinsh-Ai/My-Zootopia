@@ -1,0 +1,19 @@
+Schritt 4 - Like A Pro
+Jetzt, da du weißt, wie man HTML mit Python generiert, ist es Zeit, das endgültige Design umzusetzen.
+Serialisierung
+Ändere die Serialisierung des Items wie folgt:
+
+<li class="cards__item">
+  <div class="card__title">Wire Fox Terrier</div>
+  <p class="card__text">
+      <strong>Diet:</strong> Carnivore<br/>
+      <strong>Location:</strong> North-America and Canada<br/>
+      <strong>Type:</strong> mamal<br/>
+  </p>
+</li>
+Das weißt du schon, wie das geht.
+Schritt-Zusammenfassung
+Hurra! Du hast deine erste HTML-Seite mit Python erstellt 🎊
+Hier klicken, um die erwartete Ausgabe zu öffnen und mit deiner zu vergleichen. Du kannst auch hier klicken, um die endgültige erwartete HTML-Ausgabe zu sehen.
+Commit-Erinnerung
+Beispiel für Commit-Nachricht: „verbessere HTML der Karten-Elemente“. Push deine Änderungen zum Remote-Repository.

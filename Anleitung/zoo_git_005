@@ -1,0 +1,78 @@
+Schritt 3 - Das Design anpassen
+Im vorherigen Schritt haben wir zwar Daten in eine HTML-Datei geschrieben, aber nicht im HTML-Format – das Ergebnis war nur reiner Text.
+Item-Serialisierung
+Was ist Serialisierung?
+Serialisierung ist der Prozess, bei dem ein Objekt oder eine Datenstruktur in ein Format umgewandelt wird, das einfach gespeichert, übertragen oder rekonstruiert werden kann. In unserem Fall heißt das: Ein Tierobjekt soll in HTML-Text umgewandelt werden.
+Aktuelle Serialisierung
+Momentan sieht ein Tier-Eintrag so aus:
+
+Name: Wire Fox Terrier
+Diet: Carnivore
+Location: North-America and Canada
+Type: mamal
+Neue Serialisierung
+Ziel ist es, stattdessen HTML zu generieren:
+
+<li class="cards__item">
+Name: Wire Fox Terrier<br/>
+Diet: Carnivore<br/>
+Location: North-America and Canada<br/>
+Type: mamal<br/>
+</li>
+Vollständiger HTML-Output
+Das gesamte HTML sollte so aussehen:
+
+...
+<ul class="cards">
+    <li class="cards__item">
+    Name: American Foxhound<br/>
+    Diet: Omnivore<br/>
+    Location: North-America<br/>
+    Type: Hound<br/>
+    </li>
+    <li class="cards__item">
+    Name: Arctic Fox<br/>
+    Diet: Carnivore<br/>
+    Location: Eurasia<br/>
+    Type: Mammal<br/>
+    </li>
+    ...
+</ul>
+...
+So geht’s
+Du solltest deinen bisherigen Code von:
+
+output = ''  # define an empty string
+for animal_data in data:
+    # append information to each string
+    output += f"Name: {animal_data['name']}\n"
+    output += f"Diet: {animal_data['characteristics']['diet']}\n"
+    ...
+print(output)
+ändern zu:
+
+output = ''  # define an empty string
+for animal_data in data:
+    # append information to each string
+    output += '<li class="cards__item">'
+    output += f"Name: {animal_data['name']}<br/>\n"
+    output += f"Diet: {animal_data['characteristics']['diet']}<br/>\n"
+    ...
+    output += '</li>'
+print(output)
+Hinweis zu HTML
+HTML ignoriert Zeilenumbrüche und Einrückungen. Es macht also keinen Unterschied, ob du Newlines hinzufügst - das Ergebnis im Browser bleibt gleich, solange die Tags korrekt sind.
+
+<li class="cards__item">
+Name: American Foxhound<br/>
+Diet: Omnivore<br/>
+Ist äquivalent zu:
+
+<li class="cards__item">Name: American Foxhound<br/>Diet: Omnivore<br/>
+Wenn du deinen HTML-Output überprüfst, mach dir keine Gedanken darüber, ob Leerzeichen und Zeilenumbrüche genau wie in unseren Beispielen vorhanden sind. Das spielt keine Rolle, solange es funktioniert.
+Schritt-Zusammenfassung
+Wenn du die Datei im Browser öffnest, solltest du etwas Ähnliches wie das hier sehen:
+alt text
+Das ist doch schon mal ein Anfang! Im nächsten Schritt verbessern wir das…
+Commit-Erinnerung
+Wenn du diesen Schritt abgeschlossen hast, führe einen Commit mit einer Nachricht wie „erstelle Karten-Element für jedes Tier“ durch. Push anschließend dein Repository auf GitHub.

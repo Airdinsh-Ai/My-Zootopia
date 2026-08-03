@@ -1,0 +1,9 @@
+Bonus - Filter
+Bonus-Schritt
+Dies ist ein Bonus-Schritt, den du überspringen kannst, wenn du möchtest.
+Beschreibung
+Ändere dein Python-Skript, sodass es dem Benutzer eine Liste der verfügbaren skin_type-Werte aus der JSON-Datei anzeigt.
+Der Benutzer muss dann einen skin_type aus der angezeigten Liste eingeben, und das Skript generiert die Website nur für die Tiere mit dem ausgewählten skin_type.
+Zum Beispiel, wenn der Benutzer “Hair” eingibt, sollten nur Tiere mit dem Hauttyp “Hair” angezeigt werden, wie zum Beispiel der "American Foxhound".
+Tiere ohne das Feld skin_type
+Du solltest entscheiden, wie du mit diesem Randfall umgehen möchtest.
