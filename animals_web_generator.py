@@ -23,17 +23,20 @@ for animal in animals_data:
     animals_info += '<li class="cards__item">\n'
 
     if "name" in animal:
-        animals_info += f"Name: {animal['name']}<br/>\n"
+        animals_info += f'<div class="card__title">{animal["name"]}</div>\n'
+
+    animals_info += '<p class="card__text">\n'
 
     if "diet" in animal["characteristics"]:
-        animals_info += f"Diet: {animal['characteristics']['diet']}<br/>\n"
+        animals_info += f"<strong>Diet:</strong> {animal['characteristics']['diet']}<br/>\n"
 
     if "locations" in animal:
-        animals_info += f"Location: {animal['locations'][0]}<br/>\n"
+        animals_info += f"<strong>Location:</strong> {animal['locations'][0]}<br/>\n"
 
     if "type" in animal["characteristics"]:
-        animals_info += f"Type: {animal['characteristics']['type']}<br/>\n"
+        animals_info += f"<strong>Type:</strong> {animal['characteristics']['type']}<br/>\n"
 
+    animals_info += "</p>\n"
     animals_info += "</li>\n"
 
 html_output = html_template.replace("__REPLACE_ANIMALS_INFO__", animals_info)
