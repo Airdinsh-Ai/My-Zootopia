@@ -7,22 +7,37 @@ def load_data(file_path):
         return json.load(handle)
 
 
+def read_template(file_path):
+    """Reads the HTML template file and returns its content as string"""
+    with open(file_path, "r") as handle:
+        return handle.read()
+
+
 animals_data = load_data("animals_data.json")
+html_template = read_template("animals_template.html")
+print(html_template)
+
+animals_info = ""
 
 for animal in animals_data:
     if "name" in animal:
-        print(f"Name: {animal['name']}")
+        animals_info += f"Name: {animal['name']}\n"
 
     if "diet" in animal["characteristics"]:
-        print(f"Diet: {animal['characteristics']['diet']}")
+        animals_info += f"Diet: {animal['characteristics']['diet']}\n"
 
     if "locations" in animal:
-        print(f"Location: {animal['locations'][0]}")
+        animals_info += f"Location: {animal['locations'][0]}\n"
 
     if "type" in animal["characteristics"]:
-        print(f"Type: {animal['characteristics']['type']}")
+        animals_info += f"Type: {animal['characteristics']['type']}\n"
 
-    print()
+    animals_info += "\n"
+
+html_output = html_template.replace("__REPLACE_ANIMALS_INFO__", animals_info)
+
+with open("animals.html", "w") as file:
+    file.write(html_output)
 
 """
 [
