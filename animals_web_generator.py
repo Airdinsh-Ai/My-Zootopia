@@ -32,6 +32,12 @@ def serialize_animal(animal_obj):
     if "type" in animal_obj["characteristics"]:
         output += f"<strong>Type:</strong> {animal_obj['characteristics']['type']}<br/>\n"
 
+    if "lifespan" in animal_obj["characteristics"]:
+        output += f"<strong>Lifespan:</strong> {animal_obj['characteristics']['lifespan']}<br/>\n"
+
+    if "weight" in animal_obj["characteristics"]:
+        output += f"<strong>Weight:</strong> {animal_obj['characteristics']['weight']}<br/>\n"
+
     output += "</p>\n"
     output += "</li>\n"
     return output
