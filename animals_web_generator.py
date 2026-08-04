@@ -13,6 +13,30 @@ def read_template(file_path):
         return handle.read()
 
 
+def serialize_animal(animal_obj):
+    """Converts a single animal object into an HTML card string"""
+    output = ""
+    output += '<li class="cards__item">\n'
+
+    if "name" in animal_obj:
+        output += f'<div class="card__title">{animal_obj["name"]}</div>\n'
+
+    output += '<p class="card__text">\n'
+
+    if "diet" in animal_obj["characteristics"]:
+        output += f"<strong>Diet:</strong> {animal_obj['characteristics']['diet']}<br/>\n"
+
+    if "locations" in animal_obj:
+        output += f"<strong>Location:</strong> {animal_obj['locations'][0]}<br/>\n"
+
+    if "type" in animal_obj["characteristics"]:
+        output += f"<strong>Type:</strong> {animal_obj['characteristics']['type']}<br/>\n"
+
+    output += "</p>\n"
+    output += "</li>\n"
+    return output
+
+
 animals_data = load_data("animals_data.json")
 html_template = read_template("animals_template.html")
 print(html_template)
@@ -20,24 +44,7 @@ print(html_template)
 animals_info = ""
 
 for animal in animals_data:
-    animals_info += '<li class="cards__item">\n'
-
-    if "name" in animal:
-        animals_info += f'<div class="card__title">{animal["name"]}</div>\n'
-
-    animals_info += '<p class="card__text">\n'
-
-    if "diet" in animal["characteristics"]:
-        animals_info += f"<strong>Diet:</strong> {animal['characteristics']['diet']}<br/>\n"
-
-    if "locations" in animal:
-        animals_info += f"<strong>Location:</strong> {animal['locations'][0]}<br/>\n"
-
-    if "type" in animal["characteristics"]:
-        animals_info += f"<strong>Type:</strong> {animal['characteristics']['type']}<br/>\n"
-
-    animals_info += "</p>\n"
-    animals_info += "</li>\n"
+    animals_info += serialize_animal(animal)
 
 html_output = html_template.replace("__REPLACE_ANIMALS_INFO__", animals_info)
 
