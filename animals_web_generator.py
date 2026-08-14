@@ -3,13 +3,13 @@ import json
 
 def load_data(file_path):
     """Loads a JSON file"""
-    with open(file_path, "r") as handle:
+    with open(file_path, "r", encoding="utf-8") as handle:
         return json.load(handle)
 
 
 def read_template(file_path):
     """Reads the HTML template file and returns its content as string"""
-    with open(file_path, "r") as handle:
+    with open(file_path, "r", encoding="utf-8") as handle:
         return handle.read()
 
 
@@ -54,26 +54,31 @@ def get_skin_type(animal_obj):
     return animal_obj["characteristics"].get("skin_type", "Unknown")
 
 
-animals_data = load_data("animals_data.json")
-html_template = read_template("animals_template.html")
+def main():
+    animals_data = load_data("animals_data.json")
+    html_template = read_template("animals_template.html")
 
-skin_types = sorted({get_skin_type(animal) for animal in animals_data})
-print("Available skin types:")
-for skin_type in skin_types:
-    print(f"- {skin_type}")
+    skin_types = sorted({get_skin_type(animal) for animal in animals_data})
+    print("Available skin types:")
+    for skin_type in skin_types:
+        print(f"- {skin_type}")
 
-chosen_skin_type = input("Enter a skin type to filter by: ")
+    chosen_skin_type = input("Enter a skin type to filter by: ")
 
-filtered_animals_data = [
-    animal for animal in animals_data if get_skin_type(animal) == chosen_skin_type
-]
+    filtered_animals_data = [
+        animal for animal in animals_data if get_skin_type(animal) == chosen_skin_type
+    ]
 
-animals_info = ""
+    animals_info = ""
 
-for animal in filtered_animals_data:
-    animals_info += serialize_animal(animal)
+    for animal in filtered_animals_data:
+        animals_info += serialize_animal(animal)
 
-html_output = html_template.replace("__REPLACE_ANIMALS_INFO__", animals_info)
+    html_output = html_template.replace("__REPLACE_ANIMALS_INFO__", animals_info)
 
-with open("animals.html", "w") as file:
-    file.write(html_output)
+    with open("animals.html", "w", encoding="utf-8") as file:
+        file.write(html_output)
+
+
+if __name__ == "__main__":
+    main()
